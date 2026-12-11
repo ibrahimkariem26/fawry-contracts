@@ -1,8 +1,8 @@
-const VERSION = 'v7';
+const VERSION = 'v8';
 const CACHE = 'fawry-' + VERSION;
 const ASSETS = 'fawry-assets-' + VERSION;
-const BUNDLE = 'https://fxhdhqjrtnbbqqrxsuue.supabase.co/storage/v1/object/public/pwa/fawry/app-16.js';
-const SHELL = ['./', './manifest.json', BUNDLE];
+const BUNDLE_PATTERN = /\/pwa\/fawry\/app-[^/]*\.js$/;
+const SHELL = ['./', './manifest.json'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
@@ -47,7 +47,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  const isBundle = request.url.split('?')[0] === BUNDLE;
+  const isBundle = BUNDLE_PATTERN.test(request.url.split('?')[0]);
   const accept = request.headers.get('accept') || '';
   const isNavigation = request.mode === 'navigate' || accept.includes('text/html');
 
