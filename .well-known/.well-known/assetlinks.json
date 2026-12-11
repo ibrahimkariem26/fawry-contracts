@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.ibrahimkariem.fawrycontracts",
+        "sha256_cert_fingerprints": ["B9:C5:6C:4D:09:26:72:F6:D1:A3:CA:94:67:09:6E:91:03:F0:38:8A:EA:24:17:D4:0D:F4:7C:AB:A6:FC:1D:8A"]
+      }
+    }]
