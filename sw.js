@@ -1,4 +1,4 @@
-const VERSION = 'v8';
+const VERSION = 'v9';
 const CACHE = 'fawry-' + VERSION;
 const ASSETS = 'fawry-assets-' + VERSION;
 const BUNDLE_PATTERN = /\/pwa\/fawry\/app-[^/]*\.js$/;
@@ -11,7 +11,7 @@ self.addEventListener('install', (event) => {
       try {
         await cache.add(new Request(url, { cache: 'reload' }));
       } catch (err) {
-        /* عنصر واحد مش متاح مش هيوقف التثبيت */
+        /* عنصر واءد مش متاح مش هيوقف التثبيت */
       }
     }
   })());
@@ -34,7 +34,7 @@ async function staleWhileRevalidate(event, request) {
       if (response && (response.ok || response.type === 'opaque')) cache.put(request, response.clone());
       return response;
     })
-    .catch(() => null);
+    .catch(() => null;
   if (cached) return cached;
   const fresh = await network;
   if (fresh) return fresh;
