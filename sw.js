@@ -1,7 +1,8 @@
-const VERSION = 'v9';
+const VERSION = 'v10';
 const CACHE = 'fawry-' + VERSION;
 const ASSETS = 'fawry-assets-' + VERSION;
 const BUNDLE_PATTERN = /\/pwa\/fawry\/app-[^/]*\.js$/;
+const TESS_PATTERN = /\/pwa\/fawry\/tess\//;
 const SHELL = ['./', './manifest.json'];
 
 self.addEventListener('install', (event) => {
@@ -34,7 +35,7 @@ async function staleWhileRevalidate(event, request) {
       if (response && (response.ok || response.type === 'opaque')) cache.put(request, response.clone());
       return response;
     })
-    .catch(() => null;
+    .catch(() => null);
   if (cached) return cached;
   const fresh = await network;
   if (fresh) return fresh;
@@ -47,7 +48,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  const isBundle = BUNDLE_PATTERN.test(request.url.split('?')[0]);
+  const isBundle = BUNDLE_PATTERN.test(request.url.split('?')[0]) || TESS_PATTERN.test(request.url.split('?')[0]);
   const accept = request.headers.get('accept') || '';
   const isNavigation = request.mode === 'navigate' || accept.includes('text/html');
 
