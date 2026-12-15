@@ -1,7 +1,7 @@
-const VERSION = 'v10';
+const VERSION = 'v11';
 const CACHE = 'fawry-' + VERSION;
 const ASSETS = 'fawry-assets-' + VERSION;
-const BUNDLE_PATTERN = /\/pwa\/fawry\/app-[^/]*\.js$/;
+const BUNDLE_PATTERN = /\/pwa\/fawry\/(app|ocr)-[^/]*\.js$/;
 const TESS_PATTERN = /\/pwa\/fawry\/tess\//;
 const SHELL = ['./', './manifest.json'];
 
