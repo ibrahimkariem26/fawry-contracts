@@ -1,9 +1,35 @@
-const VERSION = 'v11';
+const VERSION = 'v12';
 const CACHE = 'fawry-' + VERSION;
 const ASSETS = 'fawry-assets-' + VERSION;
 const BUNDLE_PATTERN = /\/pwa\/fawry\/(app|ocr)-[^/]*\.js$/;
 const TESS_PATTERN = /\/pwa\/fawry\/tess\//;
 const SHELL = ['./', './manifest.json'];
+const TESS_BASE = 'https://fxhdhqjrtnbbqqrxsuue.supabase.co/storage/v1/object/public/pwa/fawry/tess/';
+const OCR_ASSETS = ['tesseract.min.js', 'worker.min.js', 'tesseract-core-simd-lstm.wasm.js',
+  'tesseract-core-simd.wasm.js', 'ara.traineddata.gz', 'pdf-lib.min.js']
+  .map(function (name) { return TESS_BASE + name; });
+
+// تحميل أدوات القراءة في الخلفية بعد أول فتح أونلاين — مش وقت التثبيت ومش بيوقف الواجهة
+async function warmOcr() {
+  const cache = await caches.open(ASSETS);
+  for (const url of OCR_ASSETS) {
+    try {
+      if (await cache.match(url)) continue;
+      const res = await fetch(new Request(url, { cache: 'no-store' }));
+      if (res && res.ok) await cache.put(url, res.clone());
+    } catch (err) {
+      /* عنصر مش متاح دلوقتي — هيتحاول تاني في الفتحة الجاية */
+    }
+  }
+}
+
+self.addEventListener('message', (event) => {
+  const data = event.data;
+  if (!data || data.type !== 'warm-ocr') return;
+  const job = warmOcr();
+  if (event.waitUntil) event.waitUntil(job);
+});
+
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
